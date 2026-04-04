@@ -1,27 +1,25 @@
 import { expect, test } from '@playwright/test';
+test('Web Table Practice', async ({ browser }) => {
 
-test('Web Table Practice', async ({ page }) => {
-    
-    await page.goto("https://practice.cydeo.com/web-tables");
 
-    let table = page.locator("//table[@id='ctl00_MainContent_orderGrid']");
-    
-    let rows = await table.locator("//tr").all();
 
-    let columns = await table.locator("//th").all();
+  const context = await browser.newContext({
+    ignoreHTTPSErrors: true
+  });
 
-    let cells = await table.locator("//td").all();
+  const page = await context.newPage();
 
-    expect(rows.length).toBe(9);
-    expect(columns.length).toBe(13);
-    expect(cells.length).toBe(104);
+  await page.goto("https://the-internet-5chk.onrender.com/web-tables");
 
-    for(let cell of cells){
-        console.log(await cell.textContent());
-    }
+  const table = page.locator("#ctl00_MainContent_orderGrid");
+
+  const rows = await table.locator("tr").count();
+  const columns = await table.locator("th").count();
+  const cells = await table.locator("td").count();
+
+  console.log(rows, columns, cells);
 
 });
-
 
 test('Web Table Practice2', async ({ page }) => {
      

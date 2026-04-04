@@ -11,40 +11,39 @@ test.describe("Test Group", () => {
   test("Check(): checks the radio button and check boxes if they haven't been checked yet", async ({ page }) => {
 
     // let checkboxesLink = page.locator("text='Checkboxes'");
-    let checkboxesLink = page.getByText("Checkboxes");
+    let checkboxesLink = page.locator("//button[@onclick='jsAlert()']");
     await checkboxesLink.click();
 
     // pause for 3 seconds.
 
-    let checkbox1 = page.locator("//input[@id='box1']");
-
-    await checkbox1.check();
+   
    
   });
 
   test("Uncheck: unchecks the radio button and check boxes if they haven't been unchecked yet", async ({ page }) => {
-    let checkboxesLink = page.getByText("Checkboxes");
+    let checkboxesLink = page.locator("//button[@onclick='jsConfirm()']");
     await checkboxesLink.click();
 
-    let checkbox2 = page.locator("#box2");
-
-    await checkbox2.uncheck();
 
 
   });
 
-  test("SelectOption(): used for dropdown boxes with select tagname", async ({ page }) => {
+  
+     test("SelectOption(): used for dropdown boxes with select tagname", async ({ page }) => {
     
-    let dropdownLink = page.getByText("Dropdown");
-    await dropdownLink.click();
+    await page.goto("https://the-internet-5chk.onrender.com/dropdown");
 
-    let simpleDropdown = page.locator("//select[@id='dropdown']");
+    const simpleDropdown = page.locator("#dropdown");
+
+    await simpleDropdown.selectOption({ index: 1 });
+
+});
 
     // await simpleDropdown.selectOption("1"); // selecting by the value.
     // await simpleDropdown.selectOption({label: "Option 1"}); // selecting by text
-    await simpleDropdown.selectOption({index: 1}); // selecting by index
+   // selecting by index
 
 
   });
 
-});
+

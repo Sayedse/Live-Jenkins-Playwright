@@ -1,4 +1,5 @@
 import { test } from '@playwright/test';
+require('dotenv').config();
 
 test('@env-test Testing environment variables', async ({ page }) => {
 
@@ -9,14 +10,16 @@ test('@env-test Testing environment variables', async ({ page }) => {
 });
 
 
-test('Bypass authentication by encoding the credentials base64 format', async ({ page }) => {
-    
-    let encodedCredential = Buffer.from(`${process.env.PRACTICE_USERNAME}:${process.env.PRACTICE_PASSWORD}`).toString("base64");
+test('Bypass authentication using httpCredentials', async ({ browser }) => {
 
-    await page.setExtraHTTPHeaders({'Authorization': `Basic ${encodedCredential}`});
+    const context = await browser.newContext({ httpCredentials: {
+            username: process.env.PRACTICE_USERNAME,
+            password: process.env.PRACTICE_PASSWORD
+        }
+    });
 
-    page.goto("https://practice.cydeo.com/basic_auth");
-
-    await page.waitForTimeout(3000);
+    const page = await context.newPage();
+    await page.goto('https://the-internet-5chk.onrender.com/basic_auth');
 
 });
+

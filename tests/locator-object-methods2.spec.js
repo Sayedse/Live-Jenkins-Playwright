@@ -2,47 +2,46 @@ import { test } from "@playwright/test";
 
 test.describe("Test Group", () => {
   
-  test.beforeEach(async ({ page }) => {
-    await page.goto("https://the-internet-5chk.onrender.com/javascript_alerts");
-  });
+test.beforeEach(async ({ page }) => {
+  await page.goto("https://the-internet-5chk.onrender.com/javascript_alerts");
+});
 
-  test("innerText(): retrives the visible text", async ({ page }) => {
-    let headerElement = page.locator("//h1/span[@class='h1y']");
+test("innerText(): retrieves the visible text", async ({ page }) => {
 
-    let actualText = await headerElement.innerText();
+  const headerElement = page.locator("h3");
 
-    console.log(actualText);
+  const actualText = await headerElement.innerText();
 
-  });
+  console.log(actualText);
 
-  test("inputValue(): only works with <input>, <textarea>, <select>, retrives the input value", async ({ page }) => {
-   
-    let inputsLink = page.getByText("Inputs");
-    await inputsLink.click();
+});
 
-    let inputBox = page.locator("//input[@type='number']");
+  test("inputValue(): retrieves the input value", async ({ page }) => {
 
-    await page.waitForTimeout(3000);
+  await page.goto("https://the-internet-5chk.onrender.com/");
 
-    await inputBox.fill("123");
+  const inputsLink = page.getByText("Inputs");
+  await inputsLink.click();
 
-    await page.waitForTimeout(3000);
+  const inputBox = page.locator("input[type='number']");
 
-    let actualInput = await inputBox.inputValue();
+  await inputBox.fill("123");
 
-    console.log(actualInput);
+  const actualInput = await inputBox.inputValue();
 
+  console.log(actualInput);
 
-  });
+});
 
   test("getAttribute(): retrieves the attribute value", async ({ page }) => {
     
-    let abTestingLink = page.locator("text='A/B Testing'"); 
+  await page.goto("https://the-internet-5chk.onrender.com/");
 
-     let hrefLink = await abTestingLink.getAttribute("href");
+  const abTestingLink = page.locator("text=A/B Testing"); 
 
-     console.log(hrefLink);
+  const hrefLink = await abTestingLink.getAttribute("href");
 
-  });
+  console.log(hrefLink);
 
+});
 });
